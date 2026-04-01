@@ -1,5 +1,4 @@
 <?php
-// Class untuk memproses data (Tetap menggunakan OOP untuk nilai tambah)
 class UserProfile {
     public $firstName;
     public $lastName;
@@ -20,7 +19,6 @@ class UserProfile {
 
 $user = null; 
 
-// Logic PHP: Mengecek apakah form sudah di-submit
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $user = new UserProfile(
         $_POST['firstname'], 
@@ -36,64 +34,82 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Form Sederhana PBO</title>
+    <title>Form Hafizh - Soft Theme</title>
     <style>
-        /* CSS yang disesuaikan agar mirip persis dengan gambar referensi */
         body { 
-            font-family: Arial, sans-serif; 
+            font-family: 'Helvetica Neue', Arial, sans-serif; 
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
             display: flex; 
             justify-content: center; 
-            padding-top: 60px; 
-            background-color: #ffffff; /* Background putih polos */
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
         }
         .container { 
-            width: 550px; /* Lebar kontainer disesuaikan proporsi layar */
+            width: 100%;
+            max-width: 420px; 
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            box-sizing: border-box;
         }
         .form-group { 
-            margin-bottom: 12px; 
+            margin-bottom: 18px; 
         }
         .form-group input, .form-group textarea { 
             width: 100%; 
-            padding: 12px 15px; 
-            border: 1px solid #e0e0e0; /* Border abu-abu tipis */
-            border-radius: 4px; 
+            padding: 15px; 
+            background-color: #f8f9fa;
+            border: 2px solid transparent; 
+            border-radius: 12px; 
             box-sizing: border-box; 
-            font-family: Arial, sans-serif;
-            font-size: 13px;
+            font-size: 14px;
+            transition: all 0.3s ease;
         }
-        .form-group input::placeholder, .form-group textarea::placeholder {
-            color: #999;
+        .form-group input:focus, .form-group textarea:focus {
+            background-color: #ffffff;
+            border-color: #ff9a9e;
+            outline: none;
+            box-shadow: 0 0 0 4px rgba(255, 154, 158, 0.1);
         }
         .btn-submit { 
-            background-color: #559ff3; /* Biru muda mirip di gambar */
-            color: white; 
+            background: linear-gradient(to right, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            color: #d81b60; 
+            font-weight: bold;
             border: none; 
-            padding: 8px 35px; 
-            border-radius: 20px; /* Bentuk pill/oval */
+            padding: 15px; 
+            border-radius: 12px; 
             cursor: pointer; 
-            display: block; 
-            margin: 25px auto; /* Posisi persis di tengah */
-            font-size: 13px;
+            width: 100%;
+            font-size: 15px;
+            transition: transform 0.2s, box-shadow 0.2s;
         }
         .btn-submit:hover { 
-            background-color: #3b87db; 
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.4);
         }
         .result-container { 
-            margin-top: 15px; 
-            font-size: 13px; 
-            color: #000; 
+            margin-top: 25px; 
+            padding: 20px;
+            background-color: #fff0f3;
+            border-radius: 12px;
+            color: #4a4a4a; 
             line-height: 1.8; 
+            font-size: 14px;
         }
-        .btn-reset { 
-            color: #666; 
-            text-decoration: none; 
-            font-size: 11px; 
-            display: block;
-            margin-top: 5px;
+        .links {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 13px;
         }
-        .btn-reset:hover { 
-            text-decoration: underline; 
-            color: #000;
+        .links a {
+            color: #888;
+            text-decoration: none;
+        }
+        .links a:hover {
+            color: #ff9a9e;
         }
     </style>
 </head>
@@ -111,19 +127,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             <input type="text" name="phone" placeholder="Phone Number" value="<?= isset($_POST['phone']) ? $_POST['phone'] : '' ?>" required>
         </div>
         <div class="form-group">
-            <textarea name="address" placeholder="Address" rows="4" required><?= isset($_POST['address']) ? $_POST['address'] : '' ?></textarea>
+            <textarea name="address" placeholder="Address" rows="3" required><?= isset($_POST['address']) ? $_POST['address'] : '' ?></textarea>
         </div>
         <button type="submit" class="btn-submit">Submit</button>
     </form>
 
     <?php if ($user != null): ?>
         <div class="result-container">
-            Hi, my name is <?= $user->getFullName() ?><br>
+            <strong>Hi, my name is <?= $user->getFullName() ?></strong><br>
             Phone Number : <?= $user->phoneNumber ?><br>
-            Address : <?= $user->address ?><br>
-            <a href="index.php" class="btn-reset">Reset</a> 
+            Address : <?= $user->address ?>
         </div>
     <?php endif; ?>
+
+    <div class="links">
+        <a href="index.php">&larr; Kembali</a>
+        <a href="hafizh.php">Reset Form &#8635;</a>
+    </div>
 </div>
 
 </body>
