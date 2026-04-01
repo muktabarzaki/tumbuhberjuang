@@ -39,11 +39,14 @@
 
 <div class="container">
     <form method="POST">
-        <input type="text" name="firstname" placeholder="Firstname" required>
-        <input type="text" name="lastname" placeholder="Lastname" required>
-        <input type="text" name="phone" placeholder="Phone Number" required>
-        <textarea name="address" placeholder="Address" required></textarea>
-        <button type="submit" name="submit">Submit</button>
+        <div style="text-align: center; margin-top: 15px;">
+            <a href="../index.php" style="font-size: 14px; text-decoration: none; color: #4da6ff;">&larr; Kembali ke Menu Utama</a>
+        </div>
+            <input type="text" name="firstname" placeholder="Firstname" required>
+            <input type="text" name="lastname" placeholder="Lastname" required>
+            <input type="text" name="phone" placeholder="Phone Number" required>
+            <textarea name="address" placeholder="Address" required></textarea>
+            <button type="submit" name="submit">Submit</button>
     </form>
 
     <div class="hasil">

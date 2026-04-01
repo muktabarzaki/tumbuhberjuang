@@ -101,6 +101,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <div class="container">
     <form method="POST" action="">
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="index.php" style="font-size: 13px; color: #5b9bd5; text-decoration: none;">&larr; Kembali ke Menu Utama</a>
+        </div>
         <div class="form-group">
             <input type="text" name="firstname" placeholder="Firstname" value="<?= isset($_POST['firstname']) ? $_POST['firstname'] : '' ?>" required>
         </div>
@@ -121,7 +124,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             Hi, my name is <?= $user->getFullName() ?><br>
             Phone Number : <?= $user->phoneNumber ?><br>
             Address : <?= $user->address ?><br>
-            <a href="index.php" class="btn-reset">Reset</a> 
+            <a href="hafizh.php" class="btn-reset">Reset Form</a> 
+            <a href="index.php" class="btn-reset" style="color: red;">Kembali ke Menu Utama</a> 
         </div>
     <?php endif; ?>
 </div>
