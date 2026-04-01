@@ -1,10 +1,12 @@
 <?php
+// Menggunakan Class dan Object untuk mendapatkan nilai tambah
 class UserProfile {
     public $firstname;
     public $lastname;
     public $phone;
     public $address;
 
+    // Constructor untuk menginisialisasi data
     public function __construct($first, $last, $phone, $address) {
         $this->firstname = htmlspecialchars($first);
         $this->lastname = htmlspecialchars($last);
@@ -12,12 +14,13 @@ class UserProfile {
         $this->address = htmlspecialchars($address);
     }
 
+    // Method untuk menampilkan hasil inputan
     public function displayProfile() {
-        echo "<div class='result-box'>";
-        echo "<strong>Hi, my name is " . $this->firstname . " " . $this->lastname . "</strong><br><br>";
+        echo "<div style='margin-top: 30px; font-family: Arial, sans-serif; font-size: 13px; line-height: 1.6;'>";
+        echo "Hi, my name is " . $this->firstname . " " . $this->lastname . "<br>";
         echo "Phone Number : " . $this->phone . "<br>";
         echo "Address : " . $this->address . "<br>";
-        echo "<a href='andhika.php' class='reset-link'>Reset Form</a>";
+        echo "<a href='' style='font-size: 10px; color: gray; text-decoration: none; margin-top: 10px; display: inline-block;'>Reset</a>";
         echo "</div>";
     }
 }
@@ -25,7 +28,9 @@ class UserProfile {
 $isSubmitted = false;
 $user = null;
 
+// Mengecek apakah form sudah di-submit
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Membuat object baru dari class UserProfile
     $user = new UserProfile($_POST['firstname'], $_POST['lastname'], $_POST['phone'], $_POST['address']);
     $isSubmitted = true;
 }
@@ -36,109 +41,76 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Form Andhika - Dark Theme</title>
+    <title>Membuat Form Sederhana</title>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #121212;
-            color: #e0e0e0;
+            font-family: Arial, sans-serif;
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
+            background-color: #ffffff; /* Ubah ke putih bersih seperti di layar macbook */
             margin: 0;
         }
         .form-container {
             width: 100%;
-            max-width: 450px;
-            background-color: #1e1e1e;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            border-top: 4px solid #bb86fc;
-            box-sizing: border-box;
+            max-width: 600px; /* Diperlebar agar proporsinya mirip gambar */
+            padding: 20px;
         }
         input[type="text"], textarea {
             width: 100%;
-            padding: 14px;
-            margin-bottom: 20px;
-            background-color: #2d2d2d;
-            border: 1px solid #333;
-            color: #ffffff;
-            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #dcdcdc;
+            border-radius: 3px;
             box-sizing: border-box;
-            font-size: 14px;
+            font-size: 13px;
         }
-        input[type="text"]:focus, textarea:focus {
-            outline: none;
-            border-color: #bb86fc;
+        textarea {
+            resize: vertical;
+        }
+        /* Container baru untuk menengahkan button */
+        .button-container {
+            text-align: center;
+            margin-top: 10px;
         }
         button {
-            width: 100%;
-            padding: 14px;
-            background-color: #bb86fc;
-            color: #121212;
+            padding: 8px 30px; /* Membuat bentuknya seperti pil kecil */
+            background-color: #5b9bd5; /* Warna biru sesuai modul */
+            color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 15px;
             cursor: pointer;
-            font-size: 15px;
-            font-weight: bold;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            transition: 0.3s;
+            font-size: 13px;
         }
         button:hover {
-            background-color: #9d4edd;
-            color: white;
-        }
-        .result-box {
-            margin-top: 25px;
-            padding: 20px;
-            background-color: #2d2d2d;
-            border-left: 4px solid #03dac6;
-            border-radius: 4px;
-            font-size: 14px;
-            line-height: 1.6;
-        }
-        .reset-link {
-            display: inline-block;
-            margin-top: 15px;
-            color: #cf6679;
-            text-decoration: none;
-            font-size: 13px;
-        }
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 25px;
-            color: #888;
-            text-decoration: none;
-            font-size: 13px;
-        }
-        .back-link:hover {
-            color: #bb86fc;
+            background-color: #4a84bc;
         }
     </style>
 </head>
 <body>
 
     <div class="form-container">
-        <h2 style="margin-top:0; color: #bb86fc; font-size: 22px; text-align:center;">User Data</h2>
         <form method="POST" action="">
             <input type="text" name="firstname" placeholder="Firstname" value="<?= isset($_POST['firstname']) ? htmlspecialchars($_POST['firstname']) : '' ?>" required>
+            
             <input type="text" name="lastname" placeholder="Lastname" value="<?= isset($_POST['lastname']) ? htmlspecialchars($_POST['lastname']) : '' ?>" required>
+            
             <input type="text" name="phone" placeholder="Phone Number" value="<?= isset($_POST['phone']) ? htmlspecialchars($_POST['phone']) : '' ?>" required>
-            <textarea name="address" placeholder="Address" rows="3" required><?= isset($_POST['address']) ? htmlspecialchars($_POST['address']) : '' ?></textarea>
-            <button type="submit">Submit</button>
+            
+            <textarea name="address" placeholder="Address" rows="4" required><?= isset($_POST['address']) ? htmlspecialchars($_POST['address']) : '' ?></textarea>
+            
+            <div class="button-container">
+                <button type="submit">Submit</button>
+            </div>
         </form>
 
         <?php 
+        // Menampilkan output di bawah form jika tombol submit sudah ditekan
         if ($isSubmitted && $user != null) {
             $user->displayProfile(); 
         }
         ?>
-        
-        <a href="index.php" class="back-link">&larr; Kembali ke Menu Utama</a>
     </div>
 
 </body>
